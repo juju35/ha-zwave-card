@@ -1,5 +1,6 @@
 # ha-zwave-card
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![HACS Validation](https://github.com/juju35/ha-zwave-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-zwave-card/actions/workflows/hacs.yml)
 [![Validate](https://github.com/juju35/ha-zwave-card/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-zwave-card/actions/workflows/validate.yml)
@@ -7,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/juju35/ha-zwave-card)](https://github.com/juju35/ha-zwave-card/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-zwave-card/blob/main/LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-zwave-card/main/images/icon.svg" alt="Z-Wave Card" width="120"></p>
 
@@ -57,6 +59,7 @@ The cards are built on top of Home Assistant's [Z-Wave integration](https://www.
 - The [Z-Wave integration](https://www.home-assistant.io/integrations/zwave_js/), connected to a Z-Wave JS server (the Z-Wave JS add-on or app, or Z-Wave JS UI), with at least one device — or [Z-Wave JS UI](https://github.com/zwave-js/zwave-js-ui) in MQTT mode, with its Home Assistant discovery on and the [MQTT integration](https://www.home-assistant.io/integrations/mqtt/) set up (the status, security and controller details need an administrator and the MQTT gateway's API, on by default)
 - The network status (controller details, security classes), the rebuild and the settings buttons need an administrator account; for other users the statuses come from the nodes' **Node status** sensors, else from their entities (a dead node's entities are unavailable)
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
@@ -84,6 +87,7 @@ The Marketplace registers the dashboard resource for you (`/local/community/ha-z
    - URL: `/local/zwave-card.js`
    - Type: **JavaScript Module**
 4. Clear your browser cache and refresh
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
