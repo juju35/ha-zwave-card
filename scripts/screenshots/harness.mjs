@@ -44,7 +44,11 @@ const pageHtml = (theme, width) => `<!doctype html><html><head><meta charset="ut
 // screenshots/ is not in a fresh checkout until the first captures are committed.
 mkdirSync(`${root}screenshots`, { recursive: true });
 
-export const launch = () => chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+// --disable-partial-raster: a repaint redraws whole tiles. With partial raster, only the changed area of a tile is
+// redrawn over its previous content, so an anti-aliased edge depended on the frames drawn before (CI timing) and the
+// same capture came out with different pixels from one run to the next.
+export const launch = () =>
+  chromium.launch({ args: ["--disable-partial-raster"], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 
 // A page ready to host a card, its clock fixed at the mock's NOW (the timers keep running).
 export const openPage = async (browser, { theme, width, label = "" }) => {
@@ -95,13 +99,15 @@ export const PERIOD = 6000;
 
 // Pauses every CSS animation of the page at `frac` of the 6 s period (every animation of the cards lasts a divisor
 // of it, so a recording stepped this way loops seamlessly at its real speed). The cards' shadow trees are walked by hand.
+// The animations are collected from the roots: a root's getAnimations() includes the animations of ::before /
+// ::after, which Element.getAnimations() leaves out.
 export const freeze = (page, frac) =>
   page.evaluate(
     ({ f, period }) => {
-      const anims = [];
+      const anims = new Set();
       const walk = (root) => {
+        for (const a of root.getAnimations()) anims.add(a);
         for (const el of root.querySelectorAll("*")) {
-          anims.push(...el.getAnimations());
           if (el.shadowRoot) walk(el.shadowRoot);
         }
       };
