@@ -189,17 +189,18 @@ export const FULL_STYLE = `
   @container (max-width: 300px) { .controller .chip { display: none; } }
   .empty { padding: 4px 2px; font-size: 13px; color: var(--secondary-text-color); }
 
-  /* ── Settings button: tinted, never filled ── */
+  /* ── Buttons (ha-* charter): an outline on a see-through face, never filled; the main action of a popup (.primary)
+     with an accent outline, accent text and its icon in the accent colour ── */
   .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-  .btn.quiet { background: none; box-shadow: inset 0 0 0 1px var(--divider-color, rgba(127,127,127,.3)); color: var(--primary-text-color); }
-  .btn.quiet:hover { background: color-mix(in srgb, var(--secondary-text-color) 12%, transparent); }
   .btn[aria-busy="true"] { opacity: .6; cursor: progress; }
   .modal .msg { margin: 0; font-size: 13px; line-height: 1.45; color: var(--secondary-text-color); }
   .modal .err { margin: 0; font-size: 13px; color: var(--zw-alert); }
-  .btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; padding: 8px 14px;
-         font-size: 13px; font-weight: 500; line-height: 16px; box-sizing: border-box; max-width: 100%;
-         background: color-mix(in srgb, var(--zw-accent) 14%, transparent); color: color-mix(in srgb, var(--zw-accent) 70%, var(--primary-text-color, #212121)); }
-  .btn:hover { background: color-mix(in srgb, var(--zw-accent) 22%, transparent); }
+  .btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border-radius: 18px; padding: 7px 13px;
+         font-size: 13px; font-weight: 500; line-height: 16px; box-sizing: border-box; max-width: 100%; background: transparent;
+         border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); color: var(--primary-text-color); }
+  .btn:hover { background: color-mix(in srgb, var(--zw-accent) 8%, transparent); border-color: color-mix(in srgb, var(--zw-accent) 40%, transparent); }
+  .btn.primary { border-color: color-mix(in srgb, var(--zw-accent) 60%, transparent); color: color-mix(in srgb, var(--zw-accent) 40%, var(--primary-text-color, #212121)); }
+  .btn.primary .icon { color: var(--zw-accent); }
   .btn:focus-visible { outline: 2px solid var(--primary-color, #03a9f4); outline-offset: 2px; }
   .btn .icon { width: 16px; height: 16px; }
 
