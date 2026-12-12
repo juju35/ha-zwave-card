@@ -518,7 +518,7 @@ export class ZWaveCard extends HTMLElement {
         ${this._failed ? `<p class="err" role="alert">${esc(this._t("command_failed"))}</p>` : ""}
         <div class="actions">
           <button class="btn quiet" data-action="close">${esc(this._t("cancel"))}</button>
-          <button class="btn" data-action="confirm"${busy}>${svgIcon(stop ? ICONS.stop : ICONS.refresh)}<span>${esc(this._t(stop ? "stop" : "start"))}</span></button>
+          <button class="btn primary" data-action="confirm"${busy}>${svgIcon(stop ? ICONS.stop : ICONS.refresh)}<span>${esc(this._t(stop ? "stop" : "start"))}</span></button>
         </div>
       </div>
     </div>`;
@@ -606,7 +606,7 @@ export class ZWaveCard extends HTMLElement {
         </div>
         <div class="mchips">${chips.join("")}${this._tags(i, true)}</div>
         <dl class="facts">${facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-        <div class="actions"><button class="btn" data-nav="/config/devices/device/${esc(i.id)}">${svgIcon(ICONS.open)}<span>${esc(this._t("open_device"))}</span></button></div>
+        <div class="actions"><button class="btn primary" data-nav="/config/devices/device/${esc(i.id)}">${svgIcon(ICONS.open)}<span>${esc(this._t("open_device"))}</span></button></div>
       </div>
     </div>`;
   }
