@@ -6,7 +6,7 @@ import { lang, t } from "./helpers.js";
 // Options on by default (left out of the YAML while on), and off by default (left out while off).
 export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_controller", "show_rebuild", "show_manage", "illustration", "zoom"];
 export const OFF_BY_DEFAULT = [];
-export const DEFAULTS = { integration: "auto", base_topic: "zwave", sort: "name", columns: 2, battery_threshold: 20, illustration_theme: "auto" };
+export const DEFAULTS = { integration: "auto", base_topic: "zwave", sort: "name", columns: 2, battery_threshold: 20, offline_grace_hours: 0, illustration_theme: "auto" };
 export const LANGUAGES = [
   ["en", "English"], ["fr", "Français"], ["de", "Deutsch"], ["es", "Español"], ["sr", "Српски"], ["sr-Latn", "Srpski (latinica)"],
   ["it", "Italiano"], ["nl", "Nederlands"], ["pt", "Português (Portugal)"], ["pl", "Polski"], ["ro", "Română"], ["da", "Dansk"],
@@ -53,6 +53,7 @@ export class ZWaveCardEditor extends HTMLElement {
           { name: "sort", selector: { select: { mode: "dropdown", options: ["name", "status"].map((v) => ({ value: v, label: tr(`sort_${v}`) })) } } },
           { name: "columns", selector: { number: { min: 1, max: 4, step: 1, mode: "box" } } },
           { name: "battery_threshold", selector: { number: { min: 1, max: 100, step: 1, mode: "box", unit_of_measurement: "%" } } },
+          { name: "offline_grace_hours", selector: { number: { min: 0, max: 8760, step: 0.25, mode: "box", unit_of_measurement: "h" } } },
           {
             name: "illustration_theme",
             selector: { select: { mode: "dropdown", options: ["auto", "day", "night"].map((v) => ({ value: v, label: tr(`theme_${v}`) })) } },

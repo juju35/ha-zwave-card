@@ -199,9 +199,11 @@ export class ZWaveCard extends HTMLElement {
     const net = this._net();
     const { controllers, nodes } = zwaveDevices(h, c, net.own);
     const threshold = num(c.battery_threshold) ?? 20;
+    const graceHours = num(c.offline_grace_hours) ?? 0;
+    const now = this._now();
     const infos = nodes.map((d) => {
       const id = zwaveId(d);
-      return nodeInfo(h, d, { ws: id ? (net.nodes.get(`${id.home}-${id.node}`) ?? null) : null, threshold });
+      return nodeInfo(h, d, { ws: id ? (net.nodes.get(`${id.home}-${id.node}`) ?? null) : null, threshold, graceHours, now });
     });
     const rank = { alert: 0, warn: 1, ok: 2 };
     const byName = (a, b) => a.name.localeCompare(b.name, this._loc(), { sensitivity: "base" });
@@ -441,6 +443,7 @@ export class ZWaveCard extends HTMLElement {
     const s = this._summary;
     const chips = [this._chip("ok", this._t("alive_count", { n: this._num(s.alive), total: this._num(s.total) }))];
     if (s.dead) chips.push(this._chip("alert", this._p("dead", s.dead)));
+    if (s.recent) chips.push(this._chip("warn", this._t("recently_offline", { n: this._num(s.recent) })));
     if (s.asleep) chips.push(this._chip("na", this._p("asleep", s.asleep)));
     if (s.lowBattery) chips.push(this._chip("warn", this._p("low_battery", s.lowBattery)));
     const busy = this._controllers.find((c) => c.rebuilding);

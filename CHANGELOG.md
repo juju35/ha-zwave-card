@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0 - 2026-12-21
+
+### Features
+- `offline_grace_hours`: a node dead for less than this many hours stays amber, under « Recently offline », and is not counted as an issue. `0` (the default) keeps the present behaviour; a disconnected controller is always reported at once.
+
 ## 1.2.1 - 2026-12-10
 
 ### Fixes

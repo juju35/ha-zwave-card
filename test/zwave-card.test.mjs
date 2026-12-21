@@ -163,7 +163,7 @@ test("summary and controller", async () => {
   const hass = mockHass();
   const infos = zc.zwaveDevices(hass).nodes.map((d) => zc.nodeInfo(hass, d, { ws: zc.networkNodes().nodes.get(`${HOME}-${zc.zwaveId(d).node}`) }));
   const s = zc.summaryOf(infos);
-  assert.deepEqual({ ...s }, { total: 9, alive: 8, dead: 1, asleep: 2, lowBattery: 1, longRange: 1, issues: 2 });
+  assert.deepEqual({ ...s }, { total: 9, alive: 8, dead: 1, recent: 0, asleep: 2, lowBattery: 1, longRange: 1, issues: 2 });
   const c = zc.controllerOf(hass.devices.dev_ctrl, zc.store.net.get("dev_ctrl").data);
   assert.equal(c.home, "0xE1B6A2C4");
   assert.equal(c.sdk, "7.22.1");
@@ -537,5 +537,25 @@ test("a disconnected driver turns the banner's scene to its disconnected look (r
   assert.match(render(card(zc.ZWaveMiniCard, {}, down)), /class="banner drv-off"/);
   const up = await withData(mockHass({ healthy: true }));
   assert.match(render(card(zc.ZWaveCard, {}, up)), /class="banner"/);
+  noData();
+});
+
+test("offline_grace_hours: a node dead for less than that is amber and no issue, red past it", async () => {
+  await withData();
+  // Dead for 3 h.
+  const of = (hours) => {
+    const el = card(zc.ZWaveCard, { offline_grace_hours: hours });
+    const html = render(el);
+    return { txt: text(html), s: el._summary, node: el._infos.find((i) => i.id === "dev_garage") };
+  };
+  assert.equal(of(0).node.level, "alert");
+  assert.equal(of(3).node.level, "alert");
+  const { txt, s, node } = of(4);
+  assert.equal(node.level, "warn");
+  assert.equal(node.available, false);
+  assert.deepEqual([s.alive, s.dead, s.recent, s.issues], [8, 0, 1, 1]);
+  assert.match(txt, /8 \/ 9 alive Recently offline: 1 2 asleep 1 low battery/);
+  assert.match(txt, /Dead · 3 h/);
+  assert.match(text(render(card(zc.ZWaveMiniCard, { offline_grace_hours: 4 }))), /Recently offline: 1/);
   noData();
 });

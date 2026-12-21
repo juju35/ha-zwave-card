@@ -178,8 +178,9 @@ export const iconOf = (hass, entityId) => {
 
 // Everything the card shows of a node, worked out from the registries, the states and the network status. `ws` is
 // the node's entry of `zwave_js/network_status` (status, security…), when an administrator's card has it. `level`
-// is ok, warn (low battery) or alert (dead).
-export const nodeInfo = (hass, device, { ws = null, threshold = 20 } = {}) => {
+// is ok, warn (low battery, or dead for less than `graceHours`: `grace`, not counted as an issue) or alert (dead).
+export const HOUR_MS = 3600000;
+export const nodeInfo = (hass, device, { ws = null, threshold = 20, graceHours = 0, now = Date.now() } = {}) => {
   const ents = deviceEntities(hass, device.id);
   const states = hass?.states || {};
   const main = ents.main ? states[ents.main] : null;
@@ -198,6 +199,8 @@ export const nodeInfo = (hass, device, { ws = null, threshold = 20 } = {}) => {
   const lowBattery = !dead && (lowFlag || (battery !== null && battery < threshold));
   const statusSt = ents.status ? states[ents.status] : null;
   const changed = (dead && statusSt?.state === "dead" ? statusSt.last_changed : null) || main?.last_changed || ownStates.map((s) => s.last_changed).sort().pop();
+  const since = dead && changed ? Date.parse(changed) : null;
+  const grace = since !== null && now - since < graceHours * HOUR_MS;
   const seenSt = ents.lastSeen ? states[ents.lastSeen] : null;
   const seen = seenSt && !unavailableState(seenSt) ? Date.parse(seenSt.state) : Number.NaN;
   const updated = ownStates.map((s) => s.last_updated || s.last_changed).filter(Boolean).sort().pop();
@@ -214,16 +217,17 @@ export const nodeInfo = (hass, device, { ws = null, threshold = 20 } = {}) => {
     ents,
     status,
     available: !dead,
+    grace,
     asleep: status === "asleep",
     battery,
     lowBattery,
-    level: dead ? "alert" : lowBattery ? "warn" : "ok",
+    level: grace ? "warn" : dead ? "alert" : lowBattery ? "warn" : "ok",
     security: securityOf(ws),
     longRange: isLongRange(node) || ws?.long_range === true,
     zwavePlus: ws?.zwave_plus_version ?? null,
     rssi: num(ents.rssi ? states[ents.rssi]?.state : null) ?? (typeof ws?.rssi === "number" ? ws.rssi : null),
     power: ents.power && !unavailableState(states[ents.power]) ? states[ents.power] : null,
-    since: dead && changed ? Date.parse(changed) : null,
+    since,
     lastSeen: Number.isFinite(seen) ? seen : typeof ws?.last_active === "number" ? ws.last_active : updated ? Date.parse(updated) : null,
     ws,
   };
@@ -231,11 +235,12 @@ export const nodeInfo = (hass, device, { ws = null, threshold = 20 } = {}) => {
 
 // Network-wide counts.
 export const summaryOf = (infos) => {
-  const dead = infos.filter((i) => !i.available).length;
+  const recent = infos.filter((i) => i.grace).length;
+  const dead = infos.filter((i) => !i.available).length - recent;
   const asleep = infos.filter((i) => i.asleep).length;
   const lowBattery = infos.filter((i) => i.lowBattery).length;
   const longRange = infos.filter((i) => i.longRange).length;
-  return { total: infos.length, alive: infos.length - dead, dead, asleep, lowBattery, longRange, issues: dead + lowBattery };
+  return { total: infos.length, alive: infos.length - dead - recent, dead, recent, asleep, lowBattery, longRange, issues: dead + lowBattery };
 };
 
 // A controller as the card shows it: its device, and the network status of its config entry when there is one.
