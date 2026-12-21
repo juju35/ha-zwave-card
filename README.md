@@ -117,6 +117,7 @@ show_subtitle: true
 sort: status
 columns: 2
 battery_threshold: 20
+offline_grace_hours: 12
 show_controller: true
 show_rebuild: true
 show_manage: true
@@ -146,6 +147,7 @@ zoom: true
 | `sort` | both | `name` | Order of the node tiles: `name`, or `status` for the issues first (dead, then low battery) |
 | `columns` | both | `2` | Node tiles per row (1 to 4); a card narrower than 390 px shows one per row |
 | `battery_threshold` | both | `20` | A battery below this percentage is a low battery (a battery binary sensor that is on is one too) |
+| `offline_grace_hours` | both | `0` | Hours during which a node that turned dead stays amber (« Recently offline ») and is not counted as an issue: useful for nodes unplugged for a while. Counted from the last change of its status in Home Assistant, so a restart of Home Assistant starts it again. `0` reports it at once |
 | `show_controller` | both | `true` | The controller tile |
 | `show_rebuild` | both | `true` | The **Rebuild routes** / **Stop rebuilding** button, with its confirmation (shown to administrators only, while the driver is connected) |
 | `show_manage` | both | `true` | The **Z-Wave JS settings** button (shown to administrators only) |

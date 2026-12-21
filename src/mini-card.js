@@ -85,6 +85,7 @@ export class ZWaveMiniCard extends ZWaveCard {
     if (s.longRange) chips.push(this._miniChip(ICONS.zwave, this._t("count_lr", { n: this._num(s.longRange) })));
     if (this._disconnected()) chips.push(this._miniChip(ICONS.offline, this._t("disconnected"), "alert"));
     if (s.dead) chips.push(this._miniChip(ICONS.offline, this._p("dead", s.dead), "alert"));
+    if (s.recent) chips.push(this._miniChip(ICONS.offline, this._t("recently_offline", { n: this._num(s.recent) }), "warn"));
     if (s.lowBattery) chips.push(this._miniChip(ICONS.battery, this._p("low_battery", s.lowBattery), "warn"));
     const title = esc(this._config.title || this._t("zwave"));
     if (this._config.illustration === false)
