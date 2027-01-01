@@ -69,6 +69,7 @@ export default {
   offline_grace_hours: "Attesa prima di segnalare la disconnessione (h)",
   show_title: "Mostra il titolo",
   show_subtitle: "Mostra il sottotitolo",
+  animations: "Animazioni",
   illustration: "Illustrazione",
   illustration_theme: "Tema dell'illustrazione",
   theme_auto: "Automatico (segue il tema)",

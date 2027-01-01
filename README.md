@@ -155,6 +155,7 @@ zoom: true
 | `show_rebuild` | both | `true` | The **Rebuild routes** / **Stop rebuilding** button, with its confirmation (shown to administrators only, while the driver is connected) |
 | `show_manage` | both | `true` | The **Z-Wave JS settings** button (shown to administrators only) |
 | `illustration` | both | `true` | The animated banner as header (both cards); `false` for a classic header with a round icon |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `exclude` | both | — | **YAML only.** Devices left out of the cards: a list of device ids or device names |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it). The full card's options above apply to the unfolded view and are also set in the mini card's visual editor |

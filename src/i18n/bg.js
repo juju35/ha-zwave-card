@@ -67,6 +67,7 @@ export default {
   offline_grace_hours: "Гратисен период без връзка (h)",
   show_title: "Покажи заглавието",
   show_subtitle: "Покажи подзаглавието",
+  animations: "Анимации",
   illustration: "Илюстрация",
   illustration_theme: "Тема на илюстрацията",
   theme_auto: "Автоматично (следва темата)",
