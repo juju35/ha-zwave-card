@@ -71,6 +71,7 @@ export default {
   offline_grace_hours: "Oneskorenie pri odpojení (h)",
   show_title: "Zobraziť názov",
   show_subtitle: "Zobraziť podnadpis",
+  animations: "Animácie",
   illustration: "Ilustrácia",
   illustration_theme: "Téma ilustrácie",
   theme_auto: "Automaticky (podľa témy)",

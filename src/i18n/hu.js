@@ -69,6 +69,7 @@ export default {
   offline_grace_hours: "Türelmi idő kapcsolat nélkül (h)",
   show_title: "Cím megjelenítése",
   show_subtitle: "Alcím megjelenítése",
+  animations: "Animációk",
   illustration: "Illusztráció",
   illustration_theme: "Illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",

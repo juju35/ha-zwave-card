@@ -69,6 +69,7 @@ export default {
   offline_grace_hours: "Väntetid vid avbrott (h)",
   show_title: "Visa titel",
   show_subtitle: "Visa undertitel",
+  animations: "Animationer",
   illustration: "Illustration",
   illustration_theme: "Illustrationstema",
   theme_auto: "Automatiskt (följer temat)",

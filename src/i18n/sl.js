@@ -71,6 +71,7 @@ export default {
   offline_grace_hours: "Zakasnitev ob prekinitvi povezave (h)",
   show_title: "Prikaži naslov",
   show_subtitle: "Prikaži podnaslov",
+  animations: "Animacije",
   illustration: "Ilustracija",
   illustration_theme: "Tema ilustracije",
   theme_auto: "Samodejno (sledi temi)",
